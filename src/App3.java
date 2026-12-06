@@ -1,22 +1,26 @@
 public class App3 {
 
-    public static void main(String[] args){
-        Animal a = new Animal();
-        a.sound();
+    public static void main(String[] args) {
 
-        Animal ac = new Cat("meow");
-        ac.sound();
+        // Storing different Animal objects in an array with descriptive naming
+        Animal[] farmAnimals = new Animal[]{
+                new Cat("Whiskers"),
+                new Dog("Buddy"),
 
-        Animal ad = new Dog("barking");
-        ad.sound();
+        };
 
+        // Iterating over the array polymorphically with null safety checks
+        for (Animal animal : farmAnimals) {
+
+                animal.sound();
+                System.out.println("-------------------");
+
+        }
     }
 }
 
-class Animal{
-    public void sound(){
-        IO.println("Animals make sound ");
-    }
+abstract class Animal{
+    public abstract void sound();
 }
 
 class Cat extends Animal{
